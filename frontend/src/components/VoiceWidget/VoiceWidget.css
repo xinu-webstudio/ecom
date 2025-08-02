@@ -1,0 +1,448 @@
+/* Voice Widget Styles */
+.voice-widget {
+  position: fixed;
+  z-index: 9999;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  max-width: 320px;
+  min-width: 280px;
+}
+
+/* Positioning */
+.voice-widget--bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+.voice-widget--bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.voice-widget--top-right {
+  top: 20px;
+  right: 20px;
+}
+
+.voice-widget--top-left {
+  top: 20px;
+  left: 20px;
+}
+
+/* Sizes */
+.voice-widget--small {
+  min-width: 240px;
+  font-size: 14px;
+}
+
+.voice-widget--medium {
+  min-width: 280px;
+  font-size: 16px;
+}
+
+.voice-widget--large {
+  min-width: 320px;
+  font-size: 18px;
+}
+
+/* Themes */
+.voice-widget--dark {
+  background: #1a1a1a;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.voice-widget--light {
+  background: #ffffff;
+  color: #333333;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Auto theme based on system preference */
+@media (prefers-color-scheme: dark) {
+  .voice-widget--auto {
+    background: #1a1a1a;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* States */
+.voice-widget--minimized {
+  min-width: 60px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.voice-widget--listening {
+  border-color: #4CAF50;
+  box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+}
+
+.voice-widget--processing {
+  border-color: #FF9800;
+  box-shadow: 0 0 20px rgba(255, 152, 0, 0.3);
+}
+
+.voice-widget--error {
+  border-color: #f44336;
+  box-shadow: 0 0 20px rgba(244, 67, 54, 0.3);
+}
+
+.voice-widget--disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.voice-widget--draggable {
+  cursor: move;
+}
+
+/* Header */
+.voice-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.voice-widget--dark .voice-widget__header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.voice-widget__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.voice-widget__icon {
+  font-size: 18px;
+}
+
+.voice-widget__minimize-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.voice-widget__minimize-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.voice-widget--dark .voice-widget__minimize-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Content */
+.voice-widget__content {
+  padding: 16px;
+}
+
+/* Status */
+.voice-widget__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.voice-widget__status-text {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.voice-widget--dark .voice-widget__status-text {
+  color: #ccc;
+}
+
+.voice-widget__listening-indicator {
+  position: relative;
+  width: 12px;
+  height: 12px;
+}
+
+.voice-widget__pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Main Button */
+.voice-widget__main-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.voice-widget__main-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.voice-widget__main-btn:active {
+  transform: translateY(0);
+}
+
+.voice-widget__main-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.voice-widget--listening .voice-widget__main-btn {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+}
+
+.voice-widget--processing .voice-widget__main-btn {
+  background: linear-gradient(135deg, #FF9800 0%, #f57c00 100%);
+}
+
+.voice-widget__main-btn-icon {
+  font-size: 20px;
+}
+
+/* Transcript */
+.voice-widget__transcript {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-left: 3px solid #667eea;
+}
+
+.voice-widget--dark .voice-widget__transcript {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.voice-widget__transcript-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.voice-widget--dark .voice-widget__transcript-label {
+  color: #ccc;
+}
+
+.voice-widget__transcript-text {
+  font-style: italic;
+  color: #333;
+  line-height: 1.4;
+}
+
+.voice-widget--dark .voice-widget__transcript-text {
+  color: #fff;
+}
+
+/* Feedback */
+.voice-widget__feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.voice-widget__feedback--error {
+  background: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.2);
+  color: #d32f2f;
+}
+
+.voice-widget__feedback--info {
+  background: rgba(33, 150, 243, 0.1);
+  border: 1px solid rgba(33, 150, 243, 0.2);
+  color: #1976d2;
+}
+
+.voice-widget__feedback-icon {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.voice-widget__feedback-text {
+  flex: 1;
+}
+
+.voice-widget__feedback-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.voice-widget__feedback-close:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Controls */
+.voice-widget__controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.voice-widget__control-btn {
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.voice-widget--dark .voice-widget__control-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.voice-widget__control-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.voice-widget--dark .voice-widget__control-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.voice-widget__control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Minimized State */
+.voice-widget__minimized-area {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.voice-widget__minimized-area:hover {
+  transform: scale(1.1);
+}
+
+.voice-widget__minimized-status {
+  font-size: 24px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .voice-widget {
+    max-width: 280px;
+    min-width: 240px;
+  }
+  
+  .voice-widget--bottom-right,
+  .voice-widget--bottom-left {
+    bottom: 10px;
+  }
+  
+  .voice-widget--bottom-right {
+    right: 10px;
+  }
+  
+  .voice-widget--bottom-left {
+    left: 10px;
+  }
+}
+
+/* Accessibility */
+.voice-widget:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.voice-widget__main-btn:focus,
+.voice-widget__control-btn:focus,
+.voice-widget__minimize-btn:focus,
+.voice-widget__feedback-close:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .voice-widget {
+    border-width: 2px;
+  }
+  
+  .voice-widget__main-btn {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .voice-widget,
+  .voice-widget__main-btn,
+  .voice-widget__control-btn,
+  .voice-widget__minimized-area {
+    transition: none;
+  }
+  
+  .voice-widget__pulse {
+    animation: none;
+  }
+}

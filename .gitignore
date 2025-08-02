@@ -1,0 +1,5 @@
+node_modules/
+backend/config/serviceAccountKey.json
+backend/dist/config/serviceAccountKey.json
+backend/.env
+.env

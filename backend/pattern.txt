@@ -1,0 +1,231 @@
+// USER MODULE
+interface UserRoutes {
+  'GET /users': 'getUsers'
+  'GET /users/:id': 'getUserById'
+  'POST /users': 'createUser'
+  'PUT /users/:id': 'updateUser'
+  'DELETE /users/:id': 'softDeleteUser'
+  'PUT /users/:id/verify': 'verifyUser'
+  'GET /users/:id/orders': 'getUserOrders'
+  'GET /users/:id/addresses': 'getUserAddresses'
+  'GET /users/:id/reviews': 'getUserReviews'
+  'GET /users/:id/referrals': 'getUserReferrals'
+}
+
+interface UserService extends BaseService {
+  verifyUser(id: string): Promise<User>
+  getUserOrders(id: string): Promise<Order[]>
+  getUserAddresses(id: string): Promise<Address[]>
+  getUserReviews(id: string): Promise<Review[]>
+  getUserReferrals(id: string): Promise<User[]>
+  softDeleteUser(id: string): Promise<User>
+}
+
+interface UserController extends BaseController {
+  verifyUser(req: Request, res: Response): Promise<Response>
+  getUserOrders(req: Request, res: Response): Promise<Response>
+  getUserAddresses(req: Request, res: Response): Promise<Response>
+  getUserReviews(req: Request, res: Response): Promise<Response>
+  getUserReferrals(req: Request, res: Response): Promise<Response>
+  softDeleteUser(req: Request, res: Response): Promise<Response>
+}
+
+// ADDRESS MODULE
+interface AddressRoutes {
+  'GET /addresses': 'getAddresses'
+  'GET /addresses/:id': 'getAddressById'
+  'POST /addresses': 'createAddress'
+  'PUT /addresses/:id': 'updateAddress'
+  'DELETE /addresses/:id': 'deleteAddress'
+  'PUT /addresses/:id/set-default': 'setDefaultAddress'
+}
+
+interface AddressService extends BaseService {
+  setDefaultAddress(userId: string, addressId: string): Promise<Address>
+}
+
+interface AddressController extends BaseController {
+  setDefaultAddress(req: Request, res: Response): Promise<Response>
+}
+
+// PRODUCT MODULE
+interface ProductRoutes {
+  'GET /products': 'getProducts'
+  'GET /products/:id': 'getProductById'
+  'POST /products': 'createProduct'
+  'PUT /products/:id': 'updateProduct'
+  'DELETE /products/:id': 'softDeleteProduct'
+  'GET /products/:id/variants': 'getProductVariants'
+  'GET /products/:id/reviews': 'getProductReviews'
+  'GET /products/category/:categoryId': 'getProductsByCategory'
+  'GET /products/search': 'searchProducts'
+}
+
+interface ProductService extends BaseService {
+  getProductVariants(id: string): Promise<ProductVariant[]>
+  getProductReviews(id: string): Promise<Review[]>
+  getProductsByCategory(categoryId: string): Promise<Product[]>
+  searchProducts(params: ProductSearchParams): Promise<Product[]>
+  softDeleteProduct(id: string): Promise<Product>
+}
+
+interface ProductController extends BaseController {
+  getProductVariants(req: Request, res: Response): Promise<Response>
+  getProductReviews(req: Request, res: Response): Promise<Response>
+  getProductsByCategory(req: Request, res: Response): Promise<Response>
+  searchProducts(req: Request, res: Response): Promise<Response>
+  softDeleteProduct(req: Request, res: Response): Promise<Response>
+}
+
+// CATEGORY MODULE
+interface CategoryRoutes {
+  'GET /categories': 'getCategories'
+  'GET /categories/:id': 'getCategoryById'
+  'POST /categories': 'createCategory'
+  'PUT /categories/:id': 'updateCategory'
+  'DELETE /categories/:id': 'softDeleteCategory'
+  'GET /categories/:id/subcategories': 'getSubcategories'
+  'GET /categories/:id/products': 'getCategoryProducts'
+}
+
+interface CategoryService extends BaseService {
+  getSubcategories(id: string): Promise<Category[]>
+  getCategoryProducts(id: string): Promise<Product[]>
+  softDeleteCategory(id: string): Promise<Category>
+}
+
+interface CategoryController extends BaseController {
+  getSubcategories(req: Request, res: Response): Promise<Response>
+  getCategoryProducts(req: Request, res: Response): Promise<Response>
+  softDeleteCategory(req: Request, res: Response): Promise<Response>
+}
+
+// ORDER MODULE
+interface OrderRoutes {
+  'GET /orders': 'getOrders'
+  'GET /orders/:id': 'getOrderById'
+  'POST /orders': 'createOrder'
+  'PUT /orders/:id': 'updateOrder'
+  'PUT /orders/:id/status': 'updateOrderStatus'
+  'GET /orders/:id/items': 'getOrderItems'
+  'GET /orders/:id/payments': 'getOrderPayments'
+  'GET /orders/:id/delivery': 'getOrderDelivery'
+}
+
+interface OrderService extends BaseService {
+  updateOrderStatus(id: string, status: OrderStatus): Promise<Order>
+  getOrderItems(id: string): Promise<OrderItem[]>
+  getOrderPayments(id: string): Promise<Payment[]>
+  getOrderDelivery(id: string): Promise<Delivery>
+}
+
+interface OrderController extends BaseController {
+  updateOrderStatus(req: Request, res: Response): Promise<Response>
+  getOrderItems(req: Request, res: Response): Promise<Response>
+  getOrderPayments(req: Request, res: Response): Promise<Response>
+  getOrderDelivery(req: Request, res: Response): Promise<Response>
+}
+
+// PAYMENT MODULE
+interface PaymentRoutes {
+  'GET /payments': 'getPayments'
+  'GET /payments/:id': 'getPaymentById'
+  'POST /payments': 'createPayment'
+  'PUT /payments/:id': 'updatePayment'
+  'PUT /payments/:id/status': 'updatePaymentStatus'
+}
+
+interface PaymentService extends BaseService {
+  updatePaymentStatus(id: string, status: PaymentStatus): Promise<Payment>
+}
+
+interface PaymentController extends BaseController {
+  updatePaymentStatus(req: Request, res: Response): Promise<Response>
+}
+
+// DELIVERY MODULE
+interface DeliveryRoutes {
+  'GET /deliveries': 'getDeliveries'
+  'GET /deliveries/:id': 'getDeliveryById'
+  'POST /deliveries': 'createDelivery'
+  'PUT /deliveries/:id': 'updateDelivery'
+  'PUT /deliveries/:id/status': 'updateDeliveryStatus'
+  'PUT /deliveries/:id/tracking': 'updateTrackingNumber'
+}
+
+interface DeliveryService extends BaseService {
+  updateDeliveryStatus(id: string, status: DeliveryStatus): Promise<Delivery>
+  updateTrackingNumber(id: string, trackingNumber: string): Promise<Delivery>
+}
+
+interface DeliveryController extends BaseController {
+  updateDeliveryStatus(req: Request, res: Response): Promise<Response>
+  updateTrackingNumber(req: Request, res: Response): Promise<Response>
+}
+
+// INVENTORY MODULE
+interface InventoryRoutes {
+  'GET /inventory': 'getInventory'
+  'GET /inventory/:id': 'getInventoryById'
+  'POST /inventory': 'createInventory'
+  'PUT /inventory/:id': 'updateInventory'
+  'PUT /inventory/:id/quantity': 'updateQuantity'
+  'GET /inventory/warehouse/:warehouseId': 'getWarehouseInventory'
+  'GET /inventory/variant/:variantId': 'getVariantInventory'
+}
+
+interface InventoryService extends BaseService {
+  updateQuantity(id: string, quantity: number): Promise<Inventory>
+  getWarehouseInventory(warehouseId: string): Promise<Inventory[]>
+  getVariantInventory(variantId: string): Promise<Inventory[]>
+}
+
+interface InventoryController extends BaseController {
+  updateQuantity(req: Request, res: Response): Promise<Response>
+  getWarehouseInventory(req: Request, res: Response): Promise<Response>
+  getVariantInventory(req: Request, res: Response): Promise<Response>
+}
+
+// REVIEW MODULE
+interface ReviewRoutes {
+  'GET /reviews': 'getReviews'
+  'GET /reviews/:id': 'getReviewById'
+  'POST /reviews': 'createReview'
+  'PUT /reviews/:id': 'updateReview'
+  'DELETE /reviews/:id': 'deleteReview'
+  'PUT /reviews/:id/verify': 'verifyReview'
+  'GET /products/:id/reviews': 'getProductReviews'
+  'GET /users/:id/reviews': 'getUserReviews'
+}
+
+interface ReviewService extends BaseService {
+  verifyReview(id: string): Promise<Review>
+  getProductReviews(productId: string): Promise<Review[]>
+  getUserReviews(userId: string): Promise<Review[]>
+}
+
+interface ReviewController extends BaseController {
+  verifyReview(req: Request, res: Response): Promise<Response>
+  getProductReviews(req: Request, res: Response): Promise<Response>
+  getUserReviews(req: Request, res: Response): Promise<Response>
+}
+
+// WAREHOUSE MODULE
+interface WarehouseRoutes {
+  'GET /warehouses': 'getWarehouses'
+  'GET /warehouses/:id': 'getWarehouseById'
+  'POST /warehouses': 'createWarehouse'
+  'PUT /warehouses/:id': 'updateWarehouse'
+  'DELETE /warehouses/:id': 'softDeleteWarehouse'
+  'GET /warehouses/:id/inventory': 'getWarehouseInventory'
+}
+
+interface WarehouseService extends BaseService {
+  getWarehouseInventory(id: string): Promise<Inventory[]>
+  softDeleteWarehouse(id: string): Promise<Warehouse>
+}
+
+interface WarehouseController extends BaseController {
+  getWarehouseInventory(req: Request, res: Response): Promise<Response>
+  softDeleteWarehouse(req: Request, res: Response): Promise<Response>
+}
